@@ -1,0 +1,44 @@
+﻿/* Fondo gradiente para login */
+.bg-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Colores temáticos Pokémon */
+.bg-pokemon {
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 100%);
+}
+
+.btn-pokemon {
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 100%);
+    color: white;
+    border: none;
+    transition: transform 0.2s;
+}
+
+    .btn-pokemon:hover {
+        transform: translateY(-2px);
+        color: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+/* Tarjetas con sombra suave */
+.card {
+    transition: transform 0.2s;
+    border-radius: 15px;
+}
+
+.action-btn {
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+    .action-btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.05);
+    }
+
+/* Altura mínima para pantallas pequeñas */
+.min-vh-100 {
+    min-height: 100vh;
+}

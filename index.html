@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Bank | Login</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- SweetAlert -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <!-- CSS personal -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gradient">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-4">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-pokemon text-white text-center py-3">
+                        <h2 class="mb-0">⚡ Pokémon Bank</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">PIN de acceso</label>
+                                <input type="password" class="form-control form-control-lg text-center"
+                                       id="pin" maxlength="4" placeholder="Ingrese su PIN" required>
+                                <small class="text-muted">PIN de demostración: 1234</small>
+                            </div>
+                            <button type="submit" class="btn btn-pokemon w-100 py-2 fw-bold">
+                                Ingresar al banco
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Asegurar que SweetAlert está cargada antes de usarla
+        function showError(message) {
+            if (typeof swal !== 'undefined') {
+                swal({
+                    title: "PIN Incorrecto",
+                    text: message,
+                    icon: "error",
+                    button: "Intentar de nuevo"
+                });
+            } else {
+                alert(message);
+            }
+        }
+
+        // Manejador del login
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const pin = document.getElementById('pin').value;
+
+            if (pin === '1234') {
+                sessionStorage.setItem('loggedIn', 'true');
+                window.location.href = 'dashboard.html';
+            } else {
+                showError("El PIN ingresado no es válido. Intente nuevamente.");
+            }
+        });
+    </script>
+</body>
+</html>
